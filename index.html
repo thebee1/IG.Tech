@@ -1,0 +1,214 @@
+ <!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IG.Tech - Mettez en relation artisans et clients</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar" role="navigation" aria-label="Navigation principale">
+        <div class="container">
+            <div class="logo">
+                <h1>IG.Tech</h1>
+                <span>Services & Artisans</span>
+            </div>
+            <ul class="nav-links" role="menubar">
+                <li class="nav-item" role="none">
+                    <a href="index.html" role="menuitem" aria-haspopup="true" aria-expanded="false">🏠 Accueil</a>
+                    <ul class="dropdown-menu" role="menu" aria-label="Sous-menu Accueil">
+                        <li role="none"><a href="index.html" role="menuitem">Page d'accueil</a></li>
+                        <li role="none"><a href="pages/contact.html" role="menuitem">Contact</a></li>
+                        <li role="none"><a href="pages/conditions.html" role="menuitem">Conditions générales</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item" role="none">
+                    <a href="pages/prestataires.html" role="menuitem" aria-haspopup="true" aria-expanded="false">🔧 Trouver un pro</a>
+                    <ul class="dropdown-menu" role="menu" aria-label="Sous-menu Prestataires">
+                        <li role="none"><a href="pages/prestataires.html" role="menuitem">Tous les prestataires</a></li>
+                        <li role="none"><a href="pages/prestataires.html" role="menuitem">Plombier</a></li>
+                        <li role="none"><a href="pages/prestataires.html" role="menuitem">Électricien</a></li>
+                        <li role="none"><a href="pages/prestataires.html" role="menuitem">Développeur Web</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item" role="none">
+                    <a href="pages/dashboard.html" role="menuitem" aria-haspopup="true" aria-expanded="false">📊 Espace personnel</a>
+                    <ul class="dropdown-menu" role="menu" aria-label="Sous-menu Espace personnel">
+                        <li role="none"><a href="pages/dashboard.html" role="menuitem">Mes demandes</a></li>
+                        <li role="none"><a href="pages/dashboard.html" role="menuitem">Mon tableau de bord</a></li>
+                        <li role="none"><a href="pages/contact.html" role="menuitem">Assistance</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item" role="none">
+                    <a href="pages/devenir-prestataire.html" class="btn-outline" role="menuitem" aria-haspopup="true" aria-expanded="false">⭐ Devenir prestataire</a>
+                    <ul class="dropdown-menu" role="menu" aria-label="Sous-menu Devenir prestataire">
+                        <li role="none"><a href="pages/devenir-prestataire.html" role="menuitem">S'inscrire</a></li>
+                        <li role="none"><a href="pages/devenir-prestataire.html" role="menuitem">Avantages</a></li>
+                        <li role="none"><a href="pages/contact.html" role="menuitem">Nous contacter</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item" role="none">
+                    <a href="pages/prestataires.html" class="btn-primary" role="menuitem" aria-haspopup="true" aria-expanded="false">Déposer une demande</a>
+                    <ul class="dropdown-menu" role="menu" aria-label="Sous-menu Déposer une demande">
+                        <li role="none"><a href="pages/prestataires.html" role="menuitem">Publier une demande</a></li>
+                        <li role="none"><a href="pages/prestataires.html" role="menuitem">Voir tous les services</a></li>
+                        <li role="none"><a href="pages/contact.html" role="menuitem">Aide</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero" role="banner">
+        <div class="container hero-content">
+            <div class="hero-copy">
+                <span class="hero-badge">Demande gratuite • Réponse rapide • Prestataires vérifiés</span>
+                <h2>Trouvez rapidement un professionnel de confiance près de chez vous</h2>
+                <p>Plomberie, électricité, ménage, dépannage informatique ou jardinage : déposez votre besoin et recevez des propositions adaptées.</p>
+                <div class="hero-actions">
+                    <a href="pages/prestataires.html" class="btn-primary">Déposer ma demande</a>
+                    <a href="pages/devenir-prestataire.html" class="btn-outline">Devenir prestataire</a>
+                </div>
+                <div class="hero-stats" role="list" aria-label="Avantages du service">
+                    <div role="listitem">Demande gratuite</div>
+                    <div role="listitem">Réponse rapide</div>
+                    <div role="listitem">Prestataires disponibles</div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-card">
+                    <h4>Faites le bon choix en quelques minutes</h4>
+                    <p>Comparez les profils, lisez les avis et trouvez un professionnel sérieux pour votre intervention.</p>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <form class="search-box" role="search" aria-label="Rechercher un prestataire">
+                <label for="searchService" class="sr-only">Service recherché</label>
+                <input type="text" id="searchService" placeholder="Que cherchez-vous ? (Plombier, Electricien...)" class="search-input" aria-describedby="searchHelp">
+                <label for="searchLocation" class="sr-only">Localisation</label>
+                <input type="text" id="searchLocation" placeholder="Ville ou code postal" class="search-input" aria-describedby="searchHelp">
+                <button type="button" id="btnSearch" class="btn-primary" aria-label="Lancer la recherche">🔍 Rechercher</button>
+                <div id="searchHelp" class="sr-only">Remplissez au moins un champ pour rechercher des prestataires</div>
+            </form>
+        </div>
+    </header>
+
+    <section class="features" aria-labelledby="features-title">
+        <div class="container">
+            <h2 id="features-title" class="sr-only">Nos avantages</h2>
+            <div class="features-grid" role="list">
+                <div class="features-card" role="listitem">
+                    <i class="fas fa-bolt" aria-hidden="true"></i>
+                    <h4>Rapide</h4>
+                    <p>Publiez votre demande en quelques minutes et recevez des propositions ciblées.</p>
+                </div>
+                <div class="features-card" role="listitem">
+                    <i class="fas fa-check-circle" aria-hidden="true"></i>
+                    <h4>Fiable</h4>
+                    <p>Des prestataires sérieux et des profils vérifiés pour des interventions en toute confiance.</p>
+                </div>
+                <div class="features-card" role="listitem">
+                    <i class="fas fa-handshake" aria-hidden="true"></i>
+                    <h4>Simple</h4>
+                    <p>Suivez facilement vos demandes, communiquez avec les prestataires et comparez les offres.</p>
+                </div>
+                <div class="features-card" role="listitem">
+                    <i class="fas fa-home" aria-hidden="true"></i>
+                    <h4>Tout-en-un</h4>
+                    <p>Une plateforme unique pour tous vos services à domicile : maison, entretien et dépannage.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="categories" aria-labelledby="categories-title">
+        <div class="container">
+            <h3 id="categories-title">De quel service avez-vous besoin aujourd'hui ?</h3>
+            <div class="category-grid" id="categoryGrid" role="list" aria-label="Catégories de services"></div>
+        </div>
+    </section>
+
+    <section class="prestataires-recents" aria-labelledby="prestataires-title">
+        <div class="container">
+            <h3 id="prestataires-title">Professionnels disponibles maintenant</h3>
+            <div class="prestataire-grid" id="prestataireGrid" role="list" aria-label="Prestataires récents"></div>
+        </div>
+    </section>
+
+    <section class="comment-ca-marche" aria-labelledby="process-title">
+        <div class="container">
+            <h3 id="process-title">Comment ça marche ?</h3>
+            <div class="steps">
+                <div class="step">
+                    <i class="fas fa-pencil-alt"></i>
+                    <h4>1. Déposez votre demande</h4>
+                    <p>Expliquez votre besoin en quelques lignes pour recevoir des offres adaptées.</p>
+                </div>
+                <div class="step">
+                    <i class="fas fa-envelope"></i>
+                    <h4>2. Recevez des propositions</h4>
+                    <p>Des prestataires sérieux vous contactent rapidement.</p>
+                </div>
+                <div class="step">
+                    <i class="fas fa-comments"></i>
+                    <h4>3. Comparez les profils</h4>
+                    <p>Consultez les tarifs, avis et disponibilités pour choisir le meilleur professionnel.</p>
+                </div>
+                <div class="step">
+                    <i class="fas fa-check"></i>
+                    <h4>4. Réalisez l’intervention</h4>
+                    <p>Confirmez la prestation et avancez sereinement vers votre projet.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials" aria-labelledby="testimonials-title">
+        <div class="container">
+            <h3 id="testimonials-title">Avis de nos utilisateurs</h3>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <p>La plateforme m’a permis de recevoir plusieurs propositions et de choisir le meilleur prestataire pour mon dépannage.</p>
+                    <span>— Sophie M.</span>
+                </div>
+                <div class="testimonial-card">
+                    <p>Demande gratuite, réponses rapides et un pro sérieux en moins de 24h. Je recommande IG.Tech.</p>
+                    <span>— Karim L.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer role="contentinfo">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <h4>IG.Tech</h4>
+                    <p>Mise en relation de confiance depuis 2026</p>
+                </div>
+                <div>
+                    <h4>Liens utiles</h4>
+                    <nav aria-label="Liens de pied de page">
+                        <p><a href="pages/contact.html">Contact</a></p>
+                        <p><a href="pages/conditions.html">Conditions générales</a></p>
+                    </nav>
+                </div>
+                <div>
+                    <h4>Suivez-nous</h4>
+                    <nav aria-label="Réseaux sociaux">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    </nav>
+                </div>
+            </div>
+            <p>&copy; 2026 IG.Tech - Tous droits réservés</p>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

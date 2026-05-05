@@ -1,0 +1,210 @@
+ <!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IG.Tech - Tous les professionnels</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo"><h1>IG.Tech</h1></div>
+            <ul class="nav-links">
+                <li><a href="../index.html">🏠 Accueil</a></li>
+                <li><a href="prestataires.html">🔧 Trouver un pro</a></li>
+                <li><a href="dashboard.html">📊 Espace personnel</a></li>
+                <li><a href="devenir-prestataire.html" class="btn-outline">⭐ Devenir prestataire</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container" style="margin: 2rem auto;">
+        <h2>🔧 Tous les professionnels</h2>
+
+        <form class="filtres" style="margin: 1.5rem 0; display: flex; gap: 1rem; flex-wrap: wrap;" role="search" aria-label="Filtrer les prestataires">
+            <label for="filtreService" class="sr-only">Rechercher par service ou mot-clé</label>
+            <input type="text" id="filtreService" placeholder="🔎 Service ou mot-clé" style="padding: 0.8rem; border-radius: 8px; border: 1px solid #ddd; min-width:220px;" aria-describedby="serviceHelp">
+            <label for="filtreCategorie" class="sr-only">Filtrer par catégorie</label>
+            <select id="filtreCategorie" onchange="filtrerPrestataires()" style="padding: 0.8rem; border-radius: 8px; border: 1px solid #ddd;" aria-describedby="categorieHelp">
+                <option value="">📋 Toutes catégories</option>
+            </select>
+            <label for="filtreLocation" class="sr-only">Filtrer par ville</label>
+            <input type="text" id="filtreLocation" placeholder="📍 Ville" style="padding: 0.8rem; border-radius: 8px; border: 1px solid #ddd; min-width:220px;" aria-describedby="locationHelp">
+            <button type="button" onclick="filtrerPrestataires()" class="btn-primary" style="padding: 0.8rem 1.5rem;" aria-label="Appliquer les filtres">🔍 Filtrer</button>
+        </form>
+        <div id="serviceHelp" class="sr-only">Tapez un service, métier ou mot-clé pour filtrer les résultats</div>
+        <div id="categorieHelp" class="sr-only">Sélectionnez une catégorie spécifique</div>
+        <div id="locationHelp" class="sr-only">Tapez une ville ou région</div>
+
+        <div id="listePrestataires" class="prestataire-grid" role="list" aria-label="Liste des prestataires" aria-live="polite"></div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <h4>IG.Tech</h4>
+                    <p>Mise en relation de confiance depuis 2026</p>
+                </div>
+                <div>
+                    <h4>Liens utiles</h4>
+                    <p><a href="contact.html">Contact</a></p>
+                    <p><a href="conditions.html">Conditions générales</a></p>
+                </div>
+                <div>
+                    <h4>Suivez-nous</h4>
+                    <i class="fab fa-facebook"></i> 
+                    <i class="fab fa-whatsapp"></i> 
+                    <i class="fab fa-twitter"></i>
+                </div>
+            </div>
+            <p style="margin-top: 2rem;">&copy; 2026 IG.Tech - Tous droits réservés</p>
+        </div>
+    </footer>
+
+    <script src="../js/data.js"></script>
+    <script>
+        function afficherPrestataires(liste) {
+            const container = document.getElementById('listePrestataires');
+            if (liste.length === 0) {
+                container.innerHTML = "<p style='text-align:center;padding:2rem' role='status' aria-live='polite'>Aucun professionnel trouvé pour ces critères</p>";
+                return;
+            }
+
+            // Utiliser DocumentFragment pour de meilleures performances
+            const fragment = document.createDocumentFragment();
+
+            liste.forEach(p => {
+                const card = document.createElement('div');
+                card.className = 'prestataire-card';
+                card.onclick = () => voirProfil(p.id);
+                card.setAttribute('role', 'listitem');
+                card.setAttribute('tabindex', '0');
+                card.setAttribute('data-id', p.id);
+                card.setAttribute('aria-label', `Prestataire ${p.name}, ${p.category}, ${p.location}, ${p.price}€ par heure`);
+                card.innerHTML = `
+                    <img src="${p.image}" alt="Photo de ${p.name}" loading="lazy" style="width:100px;height:100px;border-radius:50%;object-fit:cover">
+                    <h4>${p.name}</h4>
+                    <div class="rating">⭐ ${p.rating}/5</div>
+                    <div class="price">💰 ${p.price}€/h</div>
+                    <small>📍 ${p.location}</small><br>
+                    <small>🔧 ${p.category}</small>
+                    ${p.verified ? '<small style="color:#27ae60" aria-label="Prestataire vérifié">✅ Vérifié</small>' : ''}
+                `;
+                fragment.appendChild(card);
+            });
+
+            container.innerHTML = '';
+            container.appendChild(fragment);
+        }
+        
+        function filtrerPrestataires() {
+            const serviceInput = document.getElementById('filtreService');
+            const categorieSelect = document.getElementById('filtreCategorie');
+            const locationInput = document.getElementById('filtreLocation');
+
+            if (!serviceInput || !categorieSelect || !locationInput) return;
+
+            const service = serviceInput.value.toLowerCase().trim();
+            const categorie = categorieSelect.value;
+            const location = locationInput.value.toLowerCase().trim();
+
+            const tous = getTousPrestataires();
+            let resultats = tous;
+
+            // Appliquer les filtres de manière optimisée
+            if (categorie) {
+                resultats = resultats.filter(p => p.category === categorie);
+            }
+
+            if (service) {
+                const serviceLower = service.toLowerCase();
+                resultats = resultats.filter(p =>
+                    p.category.toLowerCase().includes(serviceLower) ||
+                    p.name.toLowerCase().includes(serviceLower) ||
+                    p.description.toLowerCase().includes(serviceLower)
+                );
+            }
+
+            if (location) {
+                const locationLower = location.toLowerCase();
+                resultats = resultats.filter(p => p.location.toLowerCase().includes(locationLower));
+            }
+
+            afficherPrestataires(resultats);
+        }
+        
+        function voirProfil(id) {
+            localStorage.setItem('igtech_prestataire_id', id);
+            window.location.href = 'profil.html';
+        }
+        
+        window.onload = () => {
+            // Remplir les catégories dans le select
+            const select = document.getElementById('filtreCategorie');
+            select.innerHTML = '<option value="">📋 Toutes catégories</option>' +
+                categories.map(c => `<option value="${c.name}">${c.name}</option>`).join('');
+
+            // Appliquer recherche sauvegardée
+            const saved = localStorage.getItem('igtech_search');
+            if(saved) {
+                const {service, location} = JSON.parse(saved);
+                if(service) {
+                    const normalized = service.toLowerCase();
+                    const option = Array.from(select.options).find(o => o.value.toLowerCase() === normalized || o.text.toLowerCase() === normalized);
+                    if(option) select.value = option.value;
+                    document.getElementById('filtreService').value = service;
+                }
+                if(location) document.getElementById('filtreLocation').value = location;
+                localStorage.removeItem('igtech_search');
+            }
+
+            const savedCat = localStorage.getItem('igtech_search_category');
+            if(savedCat) {
+                select.value = savedCat;
+                localStorage.removeItem('igtech_search_category');
+            }
+
+            filtrerPrestataires();
+
+            // Ajouter gestionnaires d'événements pour l'accessibilité et performance
+            let debounceTimer;
+
+            // Gestionnaire d'événement pour le filtre de service avec debounce
+            const serviceInput = document.getElementById('filtreService');
+            if (serviceInput) {
+                serviceInput.addEventListener('input', function() {
+                    clearTimeout(debounceTimer);
+                    debounceTimer = setTimeout(filtrerPrestataires, 300);
+                });
+            }
+
+            // Gestionnaire d'événement pour le filtre de localisation avec debounce
+            const locationInput = document.getElementById('filtreLocation');
+            if (locationInput) {
+                locationInput.addEventListener('input', function() {
+                    clearTimeout(debounceTimer);
+                    debounceTimer = setTimeout(filtrerPrestataires, 300);
+                });
+            }
+
+            // Gestionnaire d'événement pour les cartes de prestataires (clavier + souris)
+            const container = document.getElementById('listePrestataires');
+            if (container) {
+                container.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        const target = e.target;
+                        if (target.classList.contains('prestataire-card')) {
+                            e.preventDefault();
+                            const prestataireId = target.getAttribute('data-id');
+                            if (prestataireId) voirProfil(parseInt(prestataireId));
+                        }
+                    }
+                });
+            }
+        };
+    </script>
+</body>
+</html>

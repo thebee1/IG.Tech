@@ -1,0 +1,188 @@
+ <!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IG.Tech - Devenir prestataire</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo"><h1>IG.Tech</h1></div>
+            <ul class="nav-links">
+                <li><a href="../index.html">🏠 Accueil</a></li>
+                <li><a href="prestataires.html">🔧 Trouver un pro</a></li>
+                <li><a href="dashboard.html">📊 Espace personnel</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container" style="margin: 2rem auto; max-width: 600px;">
+        <h2>⭐ Devenir prestataire sur IG.Tech</h2>
+        <p>Rejoignez notre communauté et trouvez de nouveaux clients facilement</p>
+
+        <form onsubmit="devenirPrestataire(event)" style="background: white; padding: 2rem; border-radius: 15px; margin-top: 2rem;" role="form" aria-labelledby="signup-form">
+            <h3 id="signup-form" class="sr-only">Formulaire d'inscription prestataire</h3>
+            <div style="margin-bottom: 1rem;">
+                <label for="prestaName">Nom complet *</label>
+                <input type="text" id="prestaName" name="name" required aria-required="true" aria-describedby="nameHelp" style="width:100%; padding:0.8rem; margin-top:0.3rem; border:1px solid #ddd; border-radius:8px;">
+                <div id="nameHelp" class="sr-only">Entrez votre nom complet tel qu'il apparaîtra sur votre profil</div>
+            </div>
+
+            <div style="margin-bottom: 1rem;">
+                <label for="prestaCategory">Métier *</label>
+                <select id="prestaCategory" name="category" required aria-required="true" aria-describedby="categoryHelp" style="width:100%; padding:0.8rem; margin-top:0.3rem; border:1px solid #ddd; border-radius:8px;">
+                    <option value="">Sélectionnez</option>
+                </select>
+                <div id="categoryHelp" class="sr-only">Choisissez votre domaine d'expertise</div>
+            </div>
+
+            <div style="margin-bottom: 1rem;">
+                <label for="prestaPrice">Taux horaire (€) *</label>
+                <input type="number" id="prestaPrice" name="price" min="1" required aria-required="true" aria-describedby="priceHelp" style="width:100%; padding:0.8rem; margin-top:0.3rem; border:1px solid #ddd; border-radius:8px;">
+                <div id="priceHelp" class="sr-only">Indiquez votre tarif horaire en euros</div>
+            </div>
+
+            <div style="margin-bottom: 1rem;">
+                <label for="prestaLocation">Ville *</label>
+                <input type="text" id="prestaLocation" name="location" required aria-required="true" aria-describedby="locationHelp" style="width:100%; padding:0.8rem; margin-top:0.3rem; border:1px solid #ddd; border-radius:8px;">
+                <div id="locationHelp" class="sr-only">Indiquez la ville où vous exercez votre activité</div>
+            </div>
+
+            <div style="margin-bottom: 1rem;">
+                <label for="prestaPhone">Téléphone *</label>
+                <input type="tel" id="prestaPhone" name="phone" required aria-required="true" aria-describedby="phoneHelp" style="width:100%; padding:0.8rem; margin-top:0.3rem; border:1px solid #ddd; border-radius:8px;">
+                <div id="phoneHelp" class="sr-only">Entrez votre numéro de téléphone pour les contacts clients</div>
+            </div>
+
+            <div style="margin-bottom: 1rem;">
+                <label for="prestaEmail">Email *</label>
+                <input type="email" id="prestaEmail" name="email" required aria-required="true" aria-describedby="emailHelp" style="width:100%; padding:0.8rem; margin-top:0.3rem; border:1px solid #ddd; border-radius:8px;">
+                <div id="emailHelp" class="sr-only">Entrez votre adresse email professionnelle</div>
+            </div>
+
+            <div style="margin-bottom: 1rem;">
+                <label for="prestaExp">Années d'expérience</label>
+                <input type="text" id="prestaExp" name="experience" aria-describedby="expHelp" style="width:100%; padding:0.8rem; margin-top:0.3rem; border:1px solid #ddd; border-radius:8px;">
+                <div id="expHelp" class="sr-only">Indiquez votre nombre d'années d'expérience (optionnel)</div>
+            </div>
+
+            <div style="margin-bottom: 1rem;">
+                <label for="prestaDesc">Description de vos services *</label>
+                <textarea id="prestaDesc" name="description" rows="4" required aria-required="true" aria-describedby="descHelp" style="width:100%; padding:0.8rem; margin-top:0.3rem; border:1px solid #ddd; border-radius:8px;"></textarea>
+                <div id="descHelp" class="sr-only">Décrivez vos compétences et services proposés</div>
+            </div>
+
+            <div style="margin-bottom: 1rem;">
+                <label for="prestaPhoto">Photo de profil *</label>
+                <input type="file" id="prestaPhoto" name="photo" accept="image/*" required aria-required="true" aria-describedby="photoHelp" style="width:100%; padding:0.8rem; margin-top:0.3rem; border:1px solid #ddd; border-radius:8px;">
+                <div id="photoHelp" class="sr-only">Téléchargez une photo professionnelle qui sera utilisée comme photo de profil (formats acceptés: JPG, PNG, GIF)</div>
+                <div id="photoPreview" style="margin-top: 0.5rem; display: none;">
+                    <img id="photoPreviewImg" style="max-width: 150px; max-height: 150px; border-radius: 8px; border: 2px solid #ddd;" alt="Aperçu de la photo de profil">
+                </div>
+            </div>
+
+            <div style="margin-bottom: 1rem;">
+                <label for="prestaIdCard">Carte d'identité *</label>
+                <input type="file" id="prestaIdCard" name="idCard" accept="image/*,.pdf" required aria-required="true" aria-describedby="idCardHelp" style="width:100%; padding:0.8rem; margin-top:0.3rem; border:1px solid #ddd; border-radius:8px;">
+                <div id="idCardHelp" class="sr-only">Téléchargez une copie de votre carte d'identité ou passeport pour vérification (formats acceptés: JPG, PNG, PDF)</div>
+                <div id="idCardPreview" style="margin-top: 0.5rem; display: none;">
+                    <img id="idCardPreviewImg" style="max-width: 200px; max-height: 150px; border-radius: 8px; border: 2px solid #ddd;" alt="Aperçu de la carte d'identité">
+                    <p id="idCardFileName" style="margin-top: 0.5rem; font-size: 0.9em; color: #666;"></p>
+                </div>
+            </div>
+
+            <div style="margin-bottom: 1rem; padding: 1rem; background: #f8f9fa; border-radius: 8px; border: 1px solid #e9ecef;">
+                <h4 style="margin: 0 0 0.5rem 0; color: #495057;">🔒 Protection des données</h4>
+                <p style="margin: 0; font-size: 0.9em; color: #6c757d;">
+                    Vos documents sont chiffrés et stockés en sécurité. Ils ne seront utilisés que pour vérifier votre identité et ne seront jamais partagés avec des tiers.
+                </p>
+            </div>
+
+            <button type="submit" class="btn-primary" style="width:100%; padding:1rem; font-size:1.1rem;" aria-describedby="submitHelp">🚀 Envoyer ma candidature</button>
+            <div id="submitHelp" class="sr-only">Cliquez pour soumettre votre candidature. Nous l'examinerons et vous contacterons.</div>
+        </form>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <h4>IG.Tech</h4>
+                    <p>Mise en relation de confiance depuis 2026</p>
+                </div>
+                <div>
+                    <h4>Liens utiles</h4>
+                    <p><a href="contact.html">Contact</a></p>
+                    <p><a href="conditions.html">Conditions générales</a></p>
+                </div>
+                <div>
+                    <h4>Suivez-nous</h4>
+                    <i class="fab fa-facebook"></i> 
+                    <i class="fab fa-whatsapp"></i> 
+                    <i class="fab fa-twitter"></i>
+                </div>
+            </div>
+            <p style="margin-top: 2rem;">&copy; 2026 IG.Tech - Tous droits réservés</p>
+        </div>
+    </footer>
+
+    <script src="../js/data.js"></script>
+    <script>
+        // Remplir le select des catégories
+        const selectCat = document.getElementById('prestaCategory');
+        if(selectCat) {
+            selectCat.innerHTML = '<option value="">Sélectionnez</option>' + 
+                categories.map(c => `<option value="${c.name}">${c.name}</option>`).join('');
+        }
+
+        // Gestion de l'aperçu de la photo de profil
+        document.getElementById('prestaPhoto').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            const preview = document.getElementById('photoPreview');
+            const previewImg = document.getElementById('photoPreviewImg');
+
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    previewImg.src = e.target.result;
+                    preview.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            } else {
+                preview.style.display = 'none';
+            }
+        });
+
+        // Gestion de l'aperçu de la carte d'identité
+        document.getElementById('prestaIdCard').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            const preview = document.getElementById('idCardPreview');
+            const previewImg = document.getElementById('idCardPreviewImg');
+            const fileName = document.getElementById('idCardFileName');
+
+            if (file) {
+                if (file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        previewImg.src = e.target.result;
+                        previewImg.style.display = 'block';
+                        fileName.textContent = `Fichier: ${file.name}`;
+                    };
+                    reader.readAsDataURL(file);
+                } else {
+                    // Pour les PDF, masquer l'image et afficher seulement le nom
+                    previewImg.style.display = 'none';
+                    fileName.textContent = `Fichier: ${file.name} (PDF)`;
+                }
+                preview.style.display = 'block';
+            } else {
+                preview.style.display = 'none';
+            }
+        });
+    </script>
+    <script src="../js/main.js"></script>
+</body>
+</html>

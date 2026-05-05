@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IG.Tech - Administration</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/admin.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1>IG.Tech</h1>
+                <span>Administration</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="../index.html">🏠 Retour au site</a></li>
+                <li><a href="#" onclick="deconnexionAdmin()">🚪 Déconnexion</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <div class="admin-sidebar">
+            <h3>📊 IG.Tech ADMIN</h3>
+            <ul>
+                <li class="active" data-section="dashboard" onclick="showSection('dashboard')">
+                    <i class="fas fa-chart-line"></i> Tableau de bord
+                </li>
+                <li data-section="prestataires" onclick="showSection('prestataires')">
+                    <i class="fas fa-users"></i> Prestataires
+                </li>
+                <li data-section="demandes" onclick="showSection('demandes')">
+                    <i class="fas fa-envelope"></i> Demandes
+                </li>
+                <li data-section="inscriptions" onclick="showSection('inscriptions')">
+                    <i class="fas fa-user-plus"></i> Nouvelles inscriptions
+                </li>
+                <li data-section="utilisateurs" onclick="showSection('utilisateurs')">
+                    <i class="fas fa-user"></i> Utilisateurs
+                </li>
+                <li data-section="categories" onclick="showSection('categories')">
+                    <i class="fas fa-tags"></i> Catégories
+                </li>
+                <li data-section="statistiques" onclick="showSection('statistiques')">
+                    <i class="fas fa-chart-bar"></i> Statistiques
+                </li>
+            </ul>
+        </div>
+
+        <!-- Contenu principal -->
+        <div class="admin-content">
+            <!-- Section Dashboard -->
+            <div id="dashboard-section">
+                <h2><i class="fas fa-chart-line"></i> Tableau de bord</h2>
+
+                <!-- Informations générales -->
+                <div class="dashboard-info">
+                    <h3>📊 Vue d'ensemble</h3>
+                    <div id="currentDateTime" style="margin-bottom: 1rem; font-size: 1.1rem;"></div>
+                </div>
+
+                <!-- Statistiques principales -->
+                <div class="stats-grid" id="statsGrid">
+                    <!-- Les statistiques seront chargées dynamiquement -->
+                </div>
+
+                <!-- Informations détaillées -->
+                <div class="info-grid">
+                    <div class="dashboard-info">
+                        <h3>📈 Activité récente</h3>
+                        <div class="activity-metrics" id="activityMetrics">
+                            <!-- Métriques d'activité -->
+                        </div>
+                    </div>
+
+                    <div class="dashboard-info">
+                        <h3>👥 Prestataires actifs</h3>
+                        <div class="prestataire-metrics" id="prestataireMetrics">
+                            <!-- Métriques prestataires -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Alertes & Actions requises -->
+                <div class="dashboard-info">
+                    <h3>🚨 Alertes & Actions requises</h3>
+                    <div class="alerts-section" id="alertsSection">
+                        <!-- Alertes seront chargées dynamiquement -->
+                    </div>
+                </div>
+
+                <!-- Top catégories et statistiques -->
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
+                    <div class="dashboard-info">
+                        <h3>🏆 Top 5 catégories les plus demandées</h3>
+                        <div class="top-list" id="topCategories">
+                            <!-- Top catégories -->
+                        </div>
+                    </div>
+
+                    <div class="dashboard-info">
+                        <h3>📍 Répartition géographique</h3>
+                        <div class="top-list" id="locationStats">
+                            <!-- Statistiques géographiques -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section Prestataires -->
+            <div id="prestataires-section" style="display: none;">
+                <div class="section-title">
+                    <h2><i class="fas fa-users"></i> Gestion des prestataires</h2>
+                    <button class="btn-add" onclick="ajouterPrestataireModal()">
+                        <i class="fas fa-plus"></i> Ajouter un prestataire
+                    </button>
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <input type="text" id="searchPresta" placeholder="🔍 Rechercher par nom, métier ou ville..." onkeyup="filtrerPrestataires()" style="width: 100%; padding: 0.8rem; border-radius: 8px; border: 1px solid #ddd;">
+                </div>
+                <div class="admin-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Photo</th>
+                                <th>Nom</th>
+                                <th>Métier</th>
+                                <th>Ville</th>
+                                <th>Tarif</th>
+                                <th>Note</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="prestatairesList"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Section Demandes -->
+            <div id="demandes-section" style="display: none;">
+                <div class="section-title">
+                    <h2><i class="fas fa-envelope"></i> Gestion des demandes</h2>
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <input type="text" id="searchDemande" placeholder="🔍 Rechercher par client, prestataire ou message..." onkeyup="filtrerDemandes()" style="width: 100%; padding: 0.8rem; border-radius: 8px; border: 1px solid #ddd;">
+                </div>
+                <div class="admin-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Client</th>
+                                <th>Prestataire</th>
+                                <th>Message</th>
+                                <th>Date</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="demandesList"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Section Inscriptions -->
+            <div id="inscriptions-section" style="display: none;">
+                <div class="section-title">
+                    <h2><i class="fas fa-user-plus"></i> Nouvelles inscriptions</h2>
+                </div>
+                <div class="admin-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nom</th>
+                                <th>Métier</th>
+                                <th>Ville</th>
+                                <th>Téléphone</th>
+                                <th>Email</th>
+                                <th>Expérience</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inscriptionsList"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Section Utilisateurs -->
+            <div id="utilisateurs-section" style="display: none;">
+                <div class="section-title">
+                    <h2><i class="fas fa-user"></i> Gestion des utilisateurs</h2>
+                    <button class="btn-add" onclick="ajouterUtilisateurModal()">
+                        <i class="fas fa-plus"></i> Ajouter un utilisateur
+                    </button>
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <input type="text" id="searchUtilisateur" placeholder="🔍 Rechercher par nom ou email..." onkeyup="filtrerUtilisateurs()" style="width: 100%; padding: 0.8rem; border-radius: 8px; border: 1px solid #ddd;">
+                </div>
+                <div class="admin-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nom</th>
+                                <th>Email</th>
+                                <th>Téléphone</th>
+                                <th>Date d'inscription</th>
+                                <th>Demandes</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="utilisateursList"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Section Catégories -->
+            <div id="categories-section" style="display: none;">
+                <div class="section-title">
+                    <h2><i class="fas fa-tags"></i> Gestion des catégories</h2>
+                    <button class="btn-add" onclick="ajouterCategorieModal()">
+                        <i class="fas fa-plus"></i> Ajouter une catégorie
+                    </button>
+                </div>
+                <div class="admin-table">
+                    <table>
+                        <thead>
+                            <tr><th>ID</th><th>Nom</th><th>Icône</th><th>Nombre de pros</th><th>Actions</th></tr>
+                        </thead>
+                        <tbody id="categoriesList"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Section Statistiques -->
+            <div id="statistiques-section" style="display: none;">
+                <h2><i class="fas fa-chart-bar"></i> Statistiques détaillées</h2>
+                <div class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+                    <div class="stat-card">
+                        <i class="fas fa-calendar"></i>
+                        <h3 id="statsDemandesJour">0</h3>
+                        <p>Demandes aujourd'hui</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-calendar-week"></i>
+                        <h3 id="statsDemandesSemaine">0</h3>
+                        <p>Demandes cette semaine</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-chart-line"></i>
+                        <h3 id="statsTauxValidation">0%</h3>
+                        <p>Taux de validation</p>
+                    </div>
+                </div>
+                <div class="dashboard-info" style="margin-top: 1rem;">
+                    <h3>📊 Top 5 des métiers les plus demandés</h3>
+                    <div id="topMetiers"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal pour ajouter/modifier un prestataire -->
+    <div id="prestataireModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('prestataireModal')">&times;</span>
+            <h3 id="prestataireModalTitle">Ajouter un prestataire</h3>
+            <form id="prestataireForm" onsubmit="savePrestataire(event)">
+                <input type="hidden" id="editPrestaId">
+                <div style="margin-bottom: 1rem;">
+                    <label>Nom complet *</label>
+                    <input type="text" id="modalPrestaName" required style="width:100%; padding:0.5rem;">
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <label>Métier *</label>
+                    <select id="modalPrestaCategory" required style="width:100%; padding:0.5rem;">
+                        <option value="">Sélectionner un métier</option>
+                    </select>
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <label>Ville *</label>
+                    <input type="text" id="modalPrestaLocation" required style="width:100%; padding:0.5rem;">
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <label>Téléphone *</label>
+                    <input type="tel" id="modalPrestaPhone" required style="width:100%; padding:0.5rem;">
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <label>Email *</label>
+                    <input type="email" id="modalPrestaEmail" required style="width:100%; padding:0.5rem;">
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <label>Tarif horaire (€) *</label>
+                    <input type="number" id="modalPrestaPrice" required style="width:100%; padding:0.5rem;">
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <label>Description</label>
+                    <textarea id="modalPrestaDesc" rows="3" style="width:100%; padding:0.5rem;"></textarea>
+                </div>
+                <button type="submit" class="btn-validate" style="width:100%; padding:0.8rem;">💾 Enregistrer</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal pour ajouter/modifier un utilisateur -->
+    <div id="utilisateurModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('utilisateurModal')">&times;</span>
+            <h3 id="utilisateurModalTitle">Ajouter un utilisateur</h3>
+            <form id="utilisateurForm" onsubmit="saveUtilisateur(event)">
+                <input type="hidden" id="editUtilisateurId">
+                <div style="margin-bottom: 1rem;">
+                    <label>Nom complet *</label>
+                    <input type="text" id="modalUserName" required style="width:100%; padding:0.5rem; margin-top:0.3rem;">
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <label>Email *</label>
+                    <input type="email" id="modalUserEmail" required style="width:100%; padding:0.5rem;">
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <label>Téléphone *</label>
+                    <input type="tel" id="modalUserPhone" required style="width:100%; padding:0.5rem;">
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <label>Mot de passe *</label>
+                    <input type="password" id="modalUserPassword" required minlength="6" style="width:100%; padding:0.5rem;">
+                    <small style="color: #666;">Laisser vide pour ne pas changer le mot de passe</small>
+                </div>
+                <button type="submit" class="btn-validate" style="width:100%; padding:0.8rem;">💾 Enregistrer</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal pour voir le message -->
+    <div id="messageModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('messageModal')">&times;</span>
+            <h3>📝 Détail du message</h3>
+            <p id="fullMessage"></p>
+        </div>
+    </div>
+
+    <script src="../js/data.js"></script>
+    <script>
+        // Variables globales
+        let prestatairesFiltrés = [];
+        let demandesFiltrées = [];
+
+        // ========== AUTHENTIFICATION ADMIN ==========
+        function verifierAuthAdmin() {
+            let isAdmin = localStorage.getItem('igtech_admin_logged');
+            if (!isAdmin) {
+                let password = prompt("🔐 Accès administrateur IG.Tech\n\nVeuillez entrer le mot de passe :");
+                if (password === "admin123") {
+                    localStorage.setItem('igtech_admin_logged', 'true');
+                } else {
+                    alert("❌ Mot de passe incorrect !");
+                    window.location.href = "../index.html";
+                }
+            }
+        }
+
+        function deconnexionAdmin() {
+            localStorage.removeItem('igtech_admin_logged');
+            window.location.href = "../index.html";
+        }
+
+        // ========== CHARGEMENT DES DONNÉES ==========
+        function chargerToutesDonnees() {
+            // Récupérer toutes les données
+            const tousPrestataires = getTousPrestataires();
+            const demandesStockees = JSON.parse(localStorage.getItem('igtech_demandes')) || [];
+            const inscriptionsStockees = JSON.parse(localStorage.getItem('igtech_prestataires')) || [];
+
+            return { tousPrestataires, demandesStockees, inscriptionsStockees };
+        }
+
+        // ========== AFFICHAGE DASHBOARD ==========
+        function afficherDashboard() {
+            const { tousPrestataires, demandesStockees, inscriptionsStockees } = chargerToutesDonnees();
+            const categories = JSON.parse(localStorage.getItem('igtech_categories')) || [];
+
+            // Date et heure actuelles
+            const now = new Date();
+            document.getElementById('currentDateTime').textContent = now.toLocaleDateString('fr-FR', {
+                weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+            }) + ' - ' + now.toLocaleTimeString('fr-FR');
+
+            // Statistiques principales
+            const utilisateurs = JSON.parse(localStorage.getItem('igtech_utilisateurs')) || [];
+            const stats = {
+                prestataires: tousPrestataires.length,
+                demandes: demandesStockees.length,
+                inscriptions: inscriptionsStockees.length,
+                categories: categories.length,
+                utilisateurs: utilisateurs.length
+            };
+
+            document.getElementById('statsGrid').innerHTML = `
+                <div class="stat-card">
+                    <i class="fas fa-users"></i>
+                    <h3>${stats.prestataires}</h3>
+                    <p>Prestataires actifs</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-envelope"></i>
+                    <h3>${stats.demandes}</h3>
+                    <p>Demandes totales</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-user-plus"></i>
+                    <h3>${stats.inscriptions}</h3>
+                    <p>Nouvelles inscriptions</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-user"></i>
+                    <h3>${stats.utilisateurs}</h3>
+                    <p>Utilisateurs inscrits</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-tags"></i>
+                    <h3>${stats.categories}</h3>
+                    <p>Catégories disponibles</p>
+                </div>
+            `;
+
+            // Métriques d'activité
+            const demandesAujourdhui = demandesStockees.filter(d => {
+                const dateDemande = new Date(d.date);
+                const aujourdHui = new Date();
+                return dateDemande.toDateString() === aujourdHui.toDateString();
+            }).length;
+
+            const demandesCetteSemaine = demandesStockees.filter(d => {
+                const dateDemande = new Date(d.date);
+                const aujourdHui = new Date();
+                const debutSemaine = new Date(aujourdHui);
+                debutSemaine.setDate(aujourdHui.getDate() - aujourdHui.getDay());
+                return dateDemande >= debutSemaine;
+            }).length;
+
+            document.getElementById('activityMetrics').innerHTML = `
+                <div class="metric-item">
+                    <span>Demandes aujourd'hui</span>
+                    <span>${demandesAujourdhui}</span>
+                </div>
+                <div class="metric-item">
+                    <span>Demandes cette semaine</span>
+                    <span>${demandesCetteSemaine}</span>
+                </div>
+                <div class="metric-item">
+                    <span>Taux de réponse moyen</span>
+                    <span>2.3h</span>
+                </div>
+            `;
+
+            // Métriques prestataires
+            const prestatairesParCategorie = {};
+            tousPrestataires.forEach(p => {
+                prestatairesParCategorie[p.category] = (prestatairesParCategorie[p.category] || 0) + 1;
+            });
+
+            const topCategories = Object.entries(prestatairesParCategorie)
+                .sort(([,a], [,b]) => b - a)
+                .slice(0, 3);
+
+            document.getElementById('prestataireMetrics').innerHTML = topCategories.map(([cat, count]) => `
+                <div class="metric-item">
+                    <span>${cat}</span>
+                    <span>${count} pros</span>
+                </div>
+            `).join('');
+
+            // Alertes
+            const demandesNonLues = demandesStockees.filter(d => d.status === 'en-attente').length;
+            const inscriptionsEnAttente = inscriptionsStockees.length;
+
+            document.getElementById('alertsSection').innerHTML = `
+                <div class="alert-item alert-pending">
+                    <strong>${inscriptionsEnAttente}</strong> inscriptions en attente de validation
+                    <button onclick="showSection('inscriptions')" class="btn-validate" style="float: right; margin-top: -0.5rem;">Voir</button>
+                </div>
+                <div class="alert-item alert-unread">
+                    <strong>${demandesNonLues}</strong> demandes non lues
+                    <button onclick="showSection('demandes')" class="btn-view" style="float: right; margin-top: -0.5rem;">Voir</button>
+                </div>
+                <div class="alert-item alert-system">
+                    <strong>Système opérationnel</strong> - Toutes les fonctionnalités actives
+                </div>
+            `;
+
+            // Top catégories
+            document.getElementById('topCategories').innerHTML = topCategories.map(([cat, count], index) => `
+                <div class="top-item">
+                    <span>${index + 1}. ${cat}</span>
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: ${Math.min((count / Math.max(...Object.values(prestatairesParCategorie))) * 100, 100)}%"></div>
+                        </div>
+                        <span>${count}</span>
+                    </div>
+                </div>
+            `).join('');
+
+            // Répartition géographique
+            const prestatairesParVille = {};
+            tousPrestataires.forEach(p => {
+                prestatairesParVille[p.location] = (prestatairesParVille[p.location] || 0) + 1;
+            });
+
+            const topVilles = Object.entries(prestatairesParVille)
+                .sort(([,a], [,b]) => b - a)
+                .slice(0, 5);
+
+            document.getElementById('locationStats').innerHTML = topVilles.map(([ville, count]) => `
+                <div class="top-item">
+                    <span>${ville}</span>
+                    <span>${count} prestataires</span>
+                </div>
+            `).join('');
+        }
+
+        // ========== NAVIGATION ==========
+        function showSection(section) {
+            // Masquer toutes les sections
+            document.querySelectorAll('[id$="-section"]').forEach(el => {
+                el.style.display = 'none';
+            });
+
+            // Désactiver tous les éléments de menu
+            document.querySelectorAll('.admin-sidebar li').forEach(li => {
+                li.classList.remove('active');
+            });
+
+            // Afficher la section sélectionnée
+            document.getElementById(section + '-section').style.display = 'block';
+
+            // Activer l'élément de menu
+            document.querySelector(`[data-section="${section}"]`).classList.add('active');
+
+            // Charger les données selon la section
+            switch(section) {
+                case 'dashboard': afficherDashboard(); break;
+                case 'prestataires': afficherPrestatairesAdmin(); break;
+                case 'demandes': afficherDemandesAdmin(); break;
+                case 'inscriptions': afficherInscriptions(); break;
+                case 'utilisateurs': afficherUtilisateursAdmin(); break;
+                case 'categories': afficherCategoriesAdmin(); break;
+                case 'statistiques': afficherStatistiques(); break;
+            }
+        }
+
+        // ========== GESTION PRESTATAIRES ==========
+        function afficherPrestatairesAdmin() {
+            const prestataires = getTousPrestataires();
+            prestatairesFiltrés = prestataires;
+
+            const tbody = document.getElementById('prestatairesList');
+            tbody.innerHTML = prestatairesFiltrés.map(p => `
+                <tr>
+                    <td>${p.id}</td>
+                    <td><img src="${p.photo || '../images/default-avatar.png'}" alt="${p.name}" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;"></td>
+                    <td>${p.name}</td>
+                    <td>${p.category}</td>
+                    <td>${p.location}</td>
+                    <td>${p.price}€/h</td>
+                    <td>${p.rating || 'N/A'}</td>
+                    <td><span class="status-badge status-approved">✅ Actif</span></td>
+                    <td>
+                        <button class="btn-view" onclick="modifierPrestataire(${p.id})"><i class="fas fa-edit"></i></button>
+                        <button class="btn-delete" onclick="supprimerPrestataire(${p.id})"><i class="fas fa-trash"></i></button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function filtrerPrestataires() {
+            const search = document.getElementById('searchPresta').value.toLowerCase();
+            const prestataires = getTousPrestataires();
+
+            prestatairesFiltrés = prestataires.filter(p =>
+                p.name.toLowerCase().includes(search) ||
+                p.category.toLowerCase().includes(search) ||
+                p.location.toLowerCase().includes(search)
+            );
+
+            const tbody = document.getElementById('prestatairesList');
+            tbody.innerHTML = prestatairesFiltrés.map(p => `
+                <tr>
+                    <td>${p.id}</td>
+                    <td><img src="${p.photo || '../images/default-avatar.png'}" alt="${p.name}" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;"></td>
+                    <td>${p.name}</td>
+                    <td>${p.category}</td>
+                    <td>${p.location}</td>
+                    <td>${p.price}€/h</td>
+                    <td>${p.rating || 'N/A'}</td>
+                    <td><span class="status-badge status-approved">✅ Actif</span></td>
+                    <td>
+                        <button class="btn-view" onclick="modifierPrestataire(${p.id})"><i class="fas fa-edit"></i></button>
+                        <button class="btn-delete" onclick="supprimerPrestataire(${p.id})"><i class="fas fa-trash"></i></button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function ajouterPrestataireModal() {
+            document.getElementById('prestataireModalTitle').textContent = 'Ajouter un prestataire';
+            document.getElementById('editPrestaId').value = '';
+            document.getElementById('modalPrestaName').value = '';
+            document.getElementById('modalPrestaCategory').value = '';
+            document.getElementById('modalPrestaLocation').value = '';
+            document.getElementById('modalPrestaPhone').value = '';
+            document.getElementById('modalPrestaEmail').value = '';
+            document.getElementById('modalPrestaPrice').value = '';
+            document.getElementById('modalPrestaDesc').value = '';
+
+            // Charger les catégories
+            const categories = JSON.parse(localStorage.getItem('igtech_categories')) || [];
+            const select = document.getElementById('modalPrestaCategory');
+            select.innerHTML = '<option value="">Sélectionner un métier</option>' +
+                categories.map(c => `<option value="${c.name}">${c.name}</option>`).join('');
+
+            document.getElementById('prestataireModal').style.display = 'flex';
+        }
+
+        function modifierPrestataire(id) {
+            const prestataires = getTousPrestataires();
+            const prestataire = prestataires.find(p => p.id == id);
+
+            if (prestataire) {
+                document.getElementById('prestataireModalTitle').textContent = 'Modifier un prestataire';
+                document.getElementById('editPrestaId').value = prestataire.id;
+                document.getElementById('modalPrestaName').value = prestataire.name;
+                document.getElementById('modalPrestaCategory').value = prestataire.category;
+                document.getElementById('modalPrestaLocation').value = prestataire.location;
+                document.getElementById('modalPrestaPhone').value = prestataire.phone;
+                document.getElementById('modalPrestaEmail').value = prestataire.email;
+                document.getElementById('modalPrestaPrice').value = prestataire.price;
+                document.getElementById('modalPrestaDesc').value = prestataire.description || '';
+
+                // Charger les catégories
+                const categories = JSON.parse(localStorage.getItem('igtech_categories')) || [];
+                const select = document.getElementById('modalPrestaCategory');
+                select.innerHTML = '<option value="">Sélectionner un métier</option>' +
+                    categories.map(c => `<option value="${c.name}">${c.name}</option>`).join('');
+
+                document.getElementById('prestataireModal').style.display = 'flex';
+            }
+        }
+
+        function savePrestataire(event) {
+            event.preventDefault();
+
+            const id = document.getElementById('editPrestaId').value;
+            const name = document.getElementById('modalPrestaName').value.trim();
+            const category = document.getElementById('modalPrestaCategory').value;
+            const location = document.getElementById('modalPrestaLocation').value.trim();
+            const phone = document.getElementById('modalPrestaPhone').value.trim();
+            const email = document.getElementById('modalPrestaEmail').value.trim();
+            const price = parseFloat(document.getElementById('modalPrestaPrice').value);
+            const description = document.getElementById('modalPrestaDesc').value.trim();
+
+            const prestataires = JSON.parse(localStorage.getItem('igtech_prestataires_valides')) || [];
+
+            if (id) {
+                // Modification
+                const index = prestataires.findIndex(p => p.id == id);
+                if (index !== -1) {
+                    prestataires[index] = { ...prestataires[index], name, category, location, phone, email, price, description };
+                }
+            } else {
+                // Ajout
+                const nouvelPrestataire = {
+                    id: Date.now(),
+                    name,
+                    category,
+                    location,
+                    phone,
+                    email,
+                    price,
+                    description,
+                    photo: '../images/default-avatar.png',
+                    rating: 0,
+                    dateInscription: new Date().toISOString()
+                };
+                prestataires.push(nouvelPrestataire);
+            }
+
+            localStorage.setItem('igtech_prestataires_valides', JSON.stringify(prestataires));
+            closeModal('prestataireModal');
+            afficherPrestatairesAdmin();
+            afficherDashboard(); // Mettre à jour les stats du dashboard
+        }
+
+        function supprimerPrestataire(id) {
+            if (confirm('Êtes-vous sûr de vouloir supprimer ce prestataire ?')) {
+                let prestataires = JSON.parse(localStorage.getItem('igtech_prestataires_valides')) || [];
+                prestataires = prestataires.filter(p => p.id != id);
+                localStorage.setItem('igtech_prestataires_valides', JSON.stringify(prestataires));
+                afficherPrestatairesAdmin();
+                afficherDashboard();
+            }
+        }
+
+        // ========== GESTION DEMANDES ==========
+        function afficherDemandesAdmin() {
+            const demandes = JSON.parse(localStorage.getItem('igtech_demandes')) || [];
+            demandesFiltrées = demandes;
+
+            const tbody = document.getElementById('demandesList');
+            tbody.innerHTML = demandesFiltrées.map(d => `
+                <tr>
+                    <td>${d.id}</td>
+                    <td>${d.clientNom}</td>
+                    <td>${d.prestataireNom}</td>
+                    <td>
+                        <button class="btn-view" onclick="voirMessage('${d.message.replace(/'/g, "\\'")}')">
+                            📝 Voir le message
+                        </button>
+                    </td>
+                    <td>${new Date(d.date).toLocaleDateString('fr-FR')}</td>
+                    <td><span class="status-badge status-${d.status === 'accepte' ? 'approved' : d.status === 'refuse' ? 'rejected' : 'pending'}">${d.status}</span></td>
+                    <td>
+                        ${d.status === 'en-attente' ? `
+                            <button class="btn-validate" onclick="validerDemande(${d.id})"><i class="fas fa-check"></i></button>
+                            <button class="btn-reject" onclick="refuserDemande(${d.id})"><i class="fas fa-times"></i></button>
+                        ` : ''}
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function filtrerDemandes() {
+            const search = document.getElementById('searchDemande').value.toLowerCase();
+            const demandes = JSON.parse(localStorage.getItem('igtech_demandes')) || [];
+
+            demandesFiltrées = demandes.filter(d =>
+                d.clientNom.toLowerCase().includes(search) ||
+                d.prestataireNom.toLowerCase().includes(search) ||
+                d.message.toLowerCase().includes(search)
+            );
+
+            const tbody = document.getElementById('demandesList');
+            tbody.innerHTML = demandesFiltrées.map(d => `
+                <tr>
+                    <td>${d.id}</td>
+                    <td>${d.clientNom}</td>
+                    <td>${d.prestataireNom}</td>
+                    <td>
+                        <button class="btn-view" onclick="voirMessage('${d.message.replace(/'/g, "\\'")}')">
+                            📝 Voir le message
+                        </button>
+                    </td>
+                    <td>${new Date(d.date).toLocaleDateString('fr-FR')}</td>
+                    <td><span class="status-badge status-${d.status === 'accepte' ? 'approved' : d.status === 'refuse' ? 'rejected' : 'pending'}">${d.status}</span></td>
+                    <td>
+                        ${d.status === 'en-attente' ? `
+                            <button class="btn-validate" onclick="validerDemande(${d.id})"><i class="fas fa-check"></i></button>
+                            <button class="btn-reject" onclick="refuserDemande(${d.id})"><i class="fas fa-times"></i></button>
+                        ` : ''}
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function validerDemande(id) {
+            let demandes = JSON.parse(localStorage.getItem('igtech_demandes')) || [];
+            const index = demandes.findIndex(d => d.id == id);
+            if (index !== -1) {
+                demandes[index].status = 'accepte';
+                localStorage.setItem('igtech_demandes', JSON.stringify(demandes));
+                afficherDemandesAdmin();
+                afficherDashboard();
+            }
+        }
+
+        function refuserDemande(id) {
+            let demandes = JSON.parse(localStorage.getItem('igtech_demandes')) || [];
+            const index = demandes.findIndex(d => d.id == id);
+            if (index !== -1) {
+                demandes[index].status = 'refuse';
+                localStorage.setItem('igtech_demandes', JSON.stringify(demandes));
+                afficherDemandesAdmin();
+                afficherDashboard();
+            }
+        }
+
+        function voirMessage(message) {
+            document.getElementById('fullMessage').textContent = message;
+            document.getElementById('messageModal').style.display = 'flex';
+        }
+
+        // ========== GESTION INSCRIPTIONS ==========
+        function afficherInscriptions() {
+            const inscriptions = JSON.parse(localStorage.getItem('igtech_prestataires')) || [];
+            const tbody = document.getElementById('inscriptionsList');
+            tbody.innerHTML = inscriptions.map(p => `
+                <tr>
+                    <td>${p.id}</td>
+                    <td>${p.name}</td>
+                    <td>${p.category}</td>
+                    <td>${p.location}</td>
+                    <td>${p.phone}</td>
+                    <td>${p.email}</td>
+                    <td>${p.experience || 'Non spécifié'}</td>
+                    <td>
+                        <button class="btn-validate" onclick="validerInscription(${p.id})"><i class="fas fa-check"></i> Valider</button>
+                        <button class="btn-reject" onclick="refuserInscription(${p.id})"><i class="fas fa-times"></i> Refuser</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function validerInscription(id) {
+            const inscriptions = JSON.parse(localStorage.getItem('igtech_prestataires')) || [];
+            const prestatairesValides = JSON.parse(localStorage.getItem('igtech_prestataires_valides')) || [];
+
+            const inscription = inscriptions.find(p => p.id == id);
+            if (inscription) {
+                // Ajouter aux prestataires validés
+                const nouveauPrestataire = {
+                    id: Date.now(),
+                    name: inscription.name,
+                    category: inscription.category,
+                    location: inscription.location,
+                    phone: inscription.phone,
+                    email: inscription.email,
+                    price: inscription.price || 25,
+                    description: inscription.description || '',
+                    photo: inscription.photo || '../images/default-avatar.png',
+                    rating: 0,
+                    experience: inscription.experience,
+                    dateInscription: new Date().toISOString()
+                };
+
+                prestatairesValides.push(nouveauPrestataire);
+                localStorage.setItem('igtech_prestataires_valides', JSON.stringify(prestatairesValides));
+
+                // Supprimer de la liste des inscriptions
+                const nouvellesInscriptions = inscriptions.filter(p => p.id != id);
+                localStorage.setItem('igtech_prestataires', JSON.stringify(nouvellesInscriptions));
+
+                afficherInscriptions();
+                afficherDashboard();
+            }
+        }
+
+        function refuserInscription(id) {
+            if (confirm('Êtes-vous sûr de vouloir refuser cette inscription ?')) {
+                let inscriptions = JSON.parse(localStorage.getItem('igtech_prestataires')) || [];
+                inscriptions = inscriptions.filter(p => p.id != id);
+                localStorage.setItem('igtech_prestataires', JSON.stringify(inscriptions));
+                afficherInscriptions();
+                afficherDashboard();
+            }
+        }
+
+        // ========== AFFICHAGE UTILISATEURS ==========
+        function afficherUtilisateursAdmin() {
+            const utilisateurs = JSON.parse(localStorage.getItem('igtech_utilisateurs')) || [];
+            const demandes = JSON.parse(localStorage.getItem('igtech_demandes')) || [];
+            utilisateursFiltrés = utilisateurs;
+
+            const tbody = document.getElementById('utilisateursList');
+            tbody.innerHTML = utilisateursFiltrés.map(u => {
+                const userDemandes = demandes.filter(d => d.clientNom === u.name);
+                return `
+                    <tr>
+                        <td>${u.id}</td>
+                        <td>${u.name}</td>
+                        <td>${u.email}</td>
+                        <td>${u.phone}</td>
+                        <td>${new Date(u.dateInscription).toLocaleDateString('fr-FR')}</td>
+                        <td>${userDemandes.length}</td>
+                        <td><span class="status-badge status-approved">✅ Actif</span></td>
+                        <td>
+                            <button class="btn-view" onclick="modifierUtilisateur(${u.id})"><i class="fas fa-edit"></i></button>
+                            <button class="btn-delete" onclick="supprimerUtilisateur(${u.id})"><i class="fas fa-trash"></i></button>
+                            <button class="btn-view" onclick="voirDemandesUtilisateur('${u.name}')"><i class="fas fa-list"></i></button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function filtrerUtilisateurs() {
+            const search = document.getElementById('searchUtilisateur').value.toLowerCase();
+            const utilisateurs = JSON.parse(localStorage.getItem('igtech_utilisateurs')) || [];
+            const demandes = JSON.parse(localStorage.getItem('igtech_demandes')) || [];
+
+            utilisateursFiltrés = utilisateurs.filter(u =>
+                u.name.toLowerCase().includes(search) ||
+                u.email.toLowerCase().includes(search)
+            );
+
+            const tbody = document.getElementById('utilisateursList');
+            tbody.innerHTML = utilisateursFiltrés.map(u => {
+                const userDemandes = demandes.filter(d => d.clientNom === u.name);
+                return `
+                    <tr>
+                        <td>${u.id}</td>
+                        <td>${u.name}</td>
+                        <td>${u.email}</td>
+                        <td>${u.phone}</td>
+                        <td>${new Date(u.dateInscription).toLocaleDateString('fr-FR')}</td>
+                        <td>${userDemandes.length}</td>
+                        <td><span class="status-badge status-approved">✅ Actif</span></td>
+                        <td>
+                            <button class="btn-view" onclick="modifierUtilisateur(${u.id})"><i class="fas fa-edit"></i></button>
+                            <button class="btn-delete" onclick="supprimerUtilisateur(${u.id})"><i class="fas fa-trash"></i></button>
+                            <button class="btn-view" onclick="voirDemandesUtilisateur('${u.name}')"><i class="fas fa-list"></i></button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function ajouterUtilisateurModal() {
+            document.getElementById('utilisateurModalTitle').textContent = 'Ajouter un utilisateur';
+            document.getElementById('editUtilisateurId').value = '';
+            document.getElementById('modalUserName').value = '';
+            document.getElementById('modalUserEmail').value = '';
+            document.getElementById('modalUserPhone').value = '';
+            document.getElementById('modalUserPassword').value = '';
+            document.getElementById('utilisateurModal').style.display = 'flex';
+        }
+
+        function modifierUtilisateur(id) {
+            const utilisateurs = JSON.parse(localStorage.getItem('igtech_utilisateurs')) || [];
+            const utilisateur = utilisateurs.find(u => u.id == id);
+
+            if (utilisateur) {
+                document.getElementById('utilisateurModalTitle').textContent = 'Modifier un utilisateur';
+                document.getElementById('editUtilisateurId').value = utilisateur.id;
+                document.getElementById('modalUserName').value = utilisateur.name;
+                document.getElementById('modalUserEmail').value = utilisateur.email;
+                document.getElementById('modalUserPhone').value = utilisateur.phone;
+                document.getElementById('modalUserPassword').value = ''; // Ne pas afficher le mot de passe
+                document.getElementById('utilisateurModal').style.display = 'flex';
+            }
+        }
+
+        function saveUtilisateur(event) {
+            event.preventDefault();
+
+            const id = document.getElementById('editUtilisateurId').value;
+            const name = document.getElementById('modalUserName').value.trim();
+            const email = document.getElementById('modalUserEmail').value.trim();
+            const phone = document.getElementById('modalUserPhone').value.trim();
+            const password = document.getElementById('modalUserPassword').value;
+
+            const utilisateurs = JSON.parse(localStorage.getItem('igtech_utilisateurs')) || [];
+
+            if (id) {
+                // Modification
+                const index = utilisateurs.findIndex(u => u.id == id);
+                if (index !== -1) {
+                    utilisateurs[index].name = name;
+                    utilisateurs[index].email = email;
+                    utilisateurs[index].phone = phone;
+                    if (password) {
+                        utilisateurs[index].password = btoa(password);
+                    }
+                }
+            } else {
+                // Ajout
+                if (utilisateurs.find(u => u.email === email)) {
+                    alert('Cet email est déjà utilisé.');
+                    return;
+                }
+
+                const nouvelUtilisateur = {
+                    id: Date.now(),
+                    name: name,
+                    email: email,
+                    phone: phone,
+                    password: btoa(password),
+                    dateInscription: new Date().toISOString(),
+                    demandes: []
+                };
+                utilisateurs.push(nouvelUtilisateur);
+            }
+
+            localStorage.setItem('igtech_utilisateurs', JSON.stringify(utilisateurs));
+            closeModal('utilisateurModal');
+            afficherUtilisateursAdmin();
+            afficherDashboard(); // Mettre à jour les stats du dashboard
+        }
+
+        function supprimerUtilisateur(id) {
+            if (confirm('Êtes-vous sûr de vouloir supprimer cet utilisateur ?')) {
+                let utilisateurs = JSON.parse(localStorage.getItem('igtech_utilisateurs')) || [];
+                utilisateurs = utilisateurs.filter(u => u.id != id);
+                localStorage.setItem('igtech_utilisateurs', JSON.stringify(utilisateurs));
+                afficherUtilisateursAdmin();
+                afficherDashboard();
+            }
+        }
+
+        function voirDemandesUtilisateur(nomUtilisateur) {
+            const demandes = JSON.parse(localStorage.getItem('igtech_demandes')) || [];
+            const userDemandes = demandes.filter(d => d.clientNom === nomUtilisateur);
+
+            let message = `Demandes de ${nomUtilisateur}:\n\n`;
+            if (userDemandes.length === 0) {
+                message += 'Aucune demande trouvée.';
+            } else {
+                userDemandes.forEach((d, index) => {
+                    message += `${index + 1}. ${d.prestataireNom} - ${new Date(d.date).toLocaleDateString('fr-FR')} - ${d.status}\n`;
+                    message += `   "${d.message}"\n\n`;
+                });
+            }
+
+            alert(message);
+        }
+
+        // ========== GESTION CATÉGORIES ==========
+        function afficherCategoriesAdmin() {
+            const categories = JSON.parse(localStorage.getItem('igtech_categories')) || [];
+            const prestataires = getTousPrestataires();
+
+            const tbody = document.getElementById('categoriesList');
+            tbody.innerHTML = categories.map(c => {
+                const count = prestataires.filter(p => p.category === c.name).length;
+                return `
+                    <tr>
+                        <td>${c.id}</td>
+                        <td>${c.name}</td>
+                        <td><i class="${c.icon}"></i> ${c.icon}</td>
+                        <td>${count}</td>
+                        <td>
+                            <button class="btn-view" onclick="modifierCategorie(${c.id})"><i class="fas fa-edit"></i></button>
+                            <button class="btn-delete" onclick="supprimerCategorie(${c.id})"><i class="fas fa-trash"></i></button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function ajouterCategorieModal() {
+            // TODO: Implémenter la modal d'ajout de catégorie
+            alert('Fonctionnalité à implémenter');
+        }
+
+        function modifierCategorie(id) {
+            // TODO: Implémenter la modification de catégorie
+            alert('Fonctionnalité à implémenter');
+        }
+
+        function supprimerCategorie(id) {
+            // TODO: Implémenter la suppression de catégorie
+            alert('Fonctionnalité à implémenter');
+        }
+
+        // ========== STATISTIQUES ==========
+        function afficherStatistiques() {
+            const demandes = JSON.parse(localStorage.getItem('igtech_demandes')) || [];
+            const prestataires = getTousPrestataires();
+
+            // Demandes aujourd'hui
+            const aujourdHui = new Date().toDateString();
+            const demandesJour = demandes.filter(d => new Date(d.date).toDateString() === aujourdHui).length;
+            document.getElementById('statsDemandesJour').textContent = demandesJour;
+
+            // Demandes cette semaine
+            const debutSemaine = new Date();
+            debutSemaine.setDate(debutSemaine.getDate() - debutSemaine.getDay());
+            const demandesSemaine = demandes.filter(d => new Date(d.date) >= debutSemaine).length;
+            document.getElementById('statsDemandesSemaine').textContent = demandesSemaine;
+
+            // Taux de validation
+            const demandesRepondues = demandes.filter(d => d.status !== 'en-attente').length;
+            const tauxValidation = demandes.length > 0 ? Math.round((demandesRepondues / demandes.length) * 100) : 0;
+            document.getElementById('statsTauxValidation').textContent = tauxValidation + '%';
+
+            // Top métiers
+            const metiersCount = {};
+            demandes.forEach(d => {
+                const prestataire = prestataires.find(p => p.name === d.prestataireNom);
+                if (prestataire) {
+                    metiersCount[prestataire.category] = (metiersCount[prestataire.category] || 0) + 1;
+                }
+            });
+
+            const topMetiers = Object.entries(metiersCount)
+                .sort(([,a], [,b]) => b - a)
+                .slice(0, 5);
+
+            document.getElementById('topMetiers').innerHTML = topMetiers.map(([metier, count]) => `
+                <div class="top-item">
+                    <span>${metier}</span>
+                    <span>${count} demandes</span>
+                </div>
+            `).join('');
+        }
+
+        // ========== UTILITAIRES ==========
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // ========== INITIALISATION ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            verifierAuthAdmin();
+            afficherDashboard();
+        });
+    </script>
+</body>
+</html>

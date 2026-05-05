@@ -1,0 +1,647 @@
+ <!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IG.Tech - Mon espace personnel</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo"><h1>IG.Tech</h1></div>
+            <ul class="nav-links">
+                <li><a href="../index.html">🏠 Accueil</a></li>
+                <li><a href="prestataires.html">🔧 Trouver un pro</a></li>
+                <li><a href="dashboard.html">📊 Espace personnel</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container" style="margin: 2rem auto;">
+        <!-- Section Connexion/Inscription -->
+        <div id="authSection">
+            <div class="auth-section">
+                <h2>🔐 Mon Espace Personnel</h2>
+
+                <!-- Onglets Connexion/Inscription -->
+                <div class="tab-container">
+                    <button id="loginTab" class="tab-btn active" onclick="showTab('login')">Se connecter</button>
+                    <button id="registerTab" class="tab-btn" onclick="showTab('register')">S'inscrire</button>
+                </div>
+
+                <!-- Formulaire de connexion -->
+                <div id="loginForm" class="auth-form">
+                    <h3>Se connecter</h3>
+                    <form onsubmit="seConnecter(event)">
+                        <div class="form-group">
+                            <label for="loginEmail">Email *</label>
+                            <input type="email" id="loginEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="loginPassword">Mot de passe *</label>
+                            <input type="password" id="loginPassword" required>
+                        </div>
+                        <button type="submit" class="btn-primary" style="width:100%; padding:1rem;">Se connecter</button>
+                    </form>
+                </div>
+
+                <!-- Formulaire d'inscription -->
+                <div id="registerForm" class="auth-form" style="display: none;">
+                    <h3>Créer un compte</h3>
+                    <form onsubmit="sinscrire(event)">
+                        <div class="form-group">
+                            <label for="registerName">Nom complet *</label>
+                            <input type="text" id="registerName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="registerEmail">Email *</label>
+                            <input type="email" id="registerEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="registerPhone">Téléphone *</label>
+                            <input type="tel" id="registerPhone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="registerPassword">Mot de passe *</label>
+                            <input type="password" id="registerPassword" required minlength="6">
+                        </div>
+                        <div class="form-group">
+                            <label for="registerConfirmPassword">Confirmer le mot de passe *</label>
+                            <input type="password" id="registerConfirmPassword" required>
+                        </div>
+
+                        <!-- Champs pour prestataires -->
+                        <div id="prestataireFields" style="display: none;">
+                            <h4 style="margin: 1.5rem 0 1rem 0; color: #4A90E2; border-bottom: 2px solid #4A90E2; padding-bottom: 0.5rem;">Documents requis pour les prestataires</h4>
+
+                            <div class="form-group">
+                                <label for="registerPhoto">Photo de profil *</label>
+                                <input type="file" id="registerPhoto" accept="image/*" required onchange="previewPhoto(this)">
+                                <div id="photoPreview" style="margin-top: 1rem; text-align: center;">
+                                    <img id="photoPreviewImg" src="" alt="Aperçu de la photo" style="max-width: 150px; max-height: 150px; border-radius: 50%; border: 3px solid #4A90E2; display: none;">
+                                </div>
+                                <small style="color: #666; font-size: 0.9rem;">Formats acceptés: JPG, PNG, GIF. Taille max: 5MB</small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="registerIdCard">Carte d'identité *</label>
+                                <input type="file" id="registerIdCard" accept="image/*,.pdf" required onchange="previewIdCard(this)">
+                                <div id="idCardPreview" style="margin-top: 1rem; text-align: center;">
+                                    <img id="idCardPreviewImg" src="" alt="Aperçu de la carte d'identité" style="max-width: 200px; max-height: 150px; border-radius: 8px; border: 2px solid #4A90E2; display: none;">
+                                </div>
+                                <small style="color: #666; font-size: 0.9rem;">Formats acceptés: JPG, PNG, PDF. Taille max: 10MB</small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="registerCategory">Métier / Service *</label>
+                                <select id="registerCategory" required>
+                                    <option value="">Sélectionnez votre métier</option>
+                                    <option value="Plombier">Plombier</option>
+                                    <option value="Électricien">Électricien</option>
+                                    <option value="Menuisier">Menuisier</option>
+                                    <option value="Peintre">Peintre</option>
+                                    <option value="Jardinier">Jardinier</option>
+                                    <option value="Ménage">Femme/Homme de ménage</option>
+                                    <option value="Réparateur informatique">Réparateur informatique</option>
+                                    <option value="Climatisation">Technicien climatisation</option>
+                                    <option value="Serrurier">Serrurier</option>
+                                    <option value="Carreleur">Carreleur</option>
+                                    <option value="Maçon">Maçon</option>
+                                    <option value="Autre">Autre</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="registerLocation">Ville / Région *</label>
+                                <input type="text" id="registerLocation" placeholder="Ex: Abidjan, Plateau" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="registerPrice">Tarif horaire (€) *</label>
+                                <input type="number" id="registerPrice" min="5" placeholder="Ex: 25" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="registerExperience">Années d'expérience</label>
+                                <select id="registerExperience">
+                                    <option value="">Sélectionnez</option>
+                                    <option value="Débutant (0-2 ans)">Débutant (0-2 ans)</option>
+                                    <option value="Intermédiaire (3-5 ans)">Intermédiaire (3-5 ans)</option>
+                                    <option value="Expérimenté (6-10 ans)">Expérimenté (6-10 ans)</option>
+                                    <option value="Expert (10+ ans)">Expert (10+ ans)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="registerDescription">Description de vos services</label>
+                                <textarea id="registerDescription" rows="3" placeholder="Décrivez brièvement vos compétences et services..."></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Case à cocher pour devenir prestataire -->
+                        <div class="form-group" style="margin-top: 1.5rem; padding: 1rem; background: #f8f9fa; border-radius: 8px; border: 1px solid #ddd;">
+                            <label style="display: flex; align-items: center; cursor: pointer; font-weight: normal;">
+                                <input type="checkbox" id="registerAsPrestataire" onchange="togglePrestataireFields()" style="margin-right: 0.8rem; transform: scale(1.2);">
+                                <span>Je souhaite devenir prestataire de services sur IG.Tech</span>
+                            </label>
+                            <small style="display: block; margin-top: 0.5rem; color: #666; font-size: 0.9rem;">
+                                En cochant cette case, vous pourrez proposer vos services aux clients et recevoir des demandes de travail.
+                            </small>
+                        </div>
+
+                        <button type="submit" class="btn-primary" style="width:100%; padding:1rem;">Créer mon compte</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section Dashboard Utilisateur Connecté -->
+        <div id="userDashboard" class="user-dashboard" style="display: none;">
+            <div class="dashboard-header">
+                <div>
+                    <h2>📊 Mon tableau de bord</h2>
+                    <p id="userWelcome">Bienvenue dans votre espace personnel !</p>
+                </div>
+                <button onclick="seDeconnecter()" class="logout-btn">🚪 Se déconnecter</button>
+            </div>
+
+            <!-- Statistiques utilisateur -->
+            <div class="user-stats">
+                <div class="stat-card">
+                    <i class="fas fa-envelope"></i>
+                    <h3 id="userDemandesCount">0</h3>
+                    <p>Mes demandes</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-clock"></i>
+                    <h3 id="userDemandesPending">0</h3>
+                    <p>En attente</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-check"></i>
+                    <h3 id="userDemandesCompleted">0</h3>
+                    <p>Terminées</p>
+                </div>
+            </div>
+
+            <!-- Profil utilisateur -->
+            <div class="user-profile">
+                <h3>👤 Mon profil</h3>
+                <div class="profile-grid">
+                    <div>
+                        <div class="profile-field">
+                            <strong>Nom:</strong> <span id="userName"></span>
+                        </div>
+                        <div class="profile-field">
+                            <strong>Email:</strong> <span id="userEmail"></span>
+                        </div>
+                        <div class="profile-field">
+                            <strong>Téléphone:</strong> <span id="userPhone"></span>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="profile-field">
+                            <strong>Date d'inscription:</strong> <span id="userDateInscription"></span>
+                        </div>
+                        <div class="profile-field">
+                            <strong>Statut:</strong> <span id="userStatus" class="user-status">✅ Actif</span>
+                        </div>
+                    </div>
+                </div>
+                <button onclick="modifierProfil()" class="edit-profile-btn">✏️ Modifier mon profil</button>
+            </div>
+
+            <!-- Mes demandes -->
+            <div class="user-demandes">
+                <h3>📋 Mes demandes de service</h3>
+                <div class="demandes-list" id="userDemandesList">
+                    <!-- Les demandes s'affichent ici -->
+                </div>
+            </div>
+        </div>
+
+        <div class="tip-section">
+            <h4>💡 Astuce IG.Tech</h4>
+            <p>Pour être contacté plus facilement, remplissez bien votre profil et répondez rapidement aux demandes !</p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <h4>IG.Tech</h4>
+                    <p>Mise en relation de confiance depuis 2026</p>
+                </div>
+                <div>
+                    <h4>Liens utiles</h4>
+                    <p><a href="contact.html">Contact</a></p>
+                    <p><a href="conditions.html">Conditions générales</a></p>
+                </div>
+                <div>
+                    <h4>Suivez-nous</h4>
+                    <i class="fab fa-facebook"></i> 
+                    <i class="fab fa-whatsapp"></i> 
+                    <i class="fab fa-twitter"></i>
+                </div>
+            </div>
+            <p style="margin-top: 2rem;">&copy; 2026 IG.Tech - Tous droits réservés</p>
+        </div>
+    </footer>
+
+    <script src="../js/data.js"></script>
+    <script>
+        // ========== GESTION UTILISATEURS ==========
+
+        // Vérifier si utilisateur connecté au chargement
+        document.addEventListener('DOMContentLoaded', function() {
+            verifierUtilisateurConnecte();
+        });
+
+        // Basculer entre onglets connexion/inscription
+        function showTab(tab) {
+            document.getElementById('loginForm').style.display = tab === 'login' ? 'block' : 'none';
+            document.getElementById('registerForm').style.display = tab === 'register' ? 'block' : 'none';
+            document.getElementById('loginTab').classList.toggle('active', tab === 'login');
+            document.getElementById('registerTab').classList.toggle('active', tab === 'register');
+        }
+
+        // Aperçu de la photo de profil
+        function previewPhoto(input) {
+            const preview = document.getElementById('photoPreviewImg');
+            const file = input.files[0];
+
+            if (file) {
+                // Vérifier la taille du fichier (5MB max)
+                if (file.size > 5 * 1024 * 1024) {
+                    alert('La photo ne doit pas dépasser 5MB.');
+                    input.value = '';
+                    preview.style.display = 'none';
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            } else {
+                preview.style.display = 'none';
+            }
+        }
+
+        // Aperçu de la carte d'identité
+        function previewIdCard(input) {
+            const preview = document.getElementById('idCardPreviewImg');
+            const file = input.files[0];
+
+            if (file) {
+                // Vérifier la taille du fichier (10MB max)
+                if (file.size > 10 * 1024 * 1024) {
+                    alert('La carte d\'identité ne doit pas dépasser 10MB.');
+                    input.value = '';
+                    preview.style.display = 'none';
+                    return;
+                }
+
+                // Si c'est un PDF, afficher une icône générique
+                if (file.type === 'application/pdf') {
+                    preview.src = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjE1MCIgdmlld0JveD0iMCAwIDIwMCAxNTAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMTUwIiBmaWxsPSIjZjNmNGY2Ii8+Cjx0ZXh0IHg9IjEwMCIgeT0iNzUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNiIgZmlsbD0iIzk5OSI+UERGPC90ZXh0Pgo8L3N2Zz4=';
+                    preview.style.display = 'block';
+                } else {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        preview.src = e.target.result;
+                        preview.style.display = 'block';
+                    };
+                    reader.readAsDataURL(file);
+                }
+            } else {
+                preview.style.display = 'none';
+            }
+        }
+
+        // Basculer l'affichage des champs prestataires
+        function togglePrestataireFields() {
+            const checkbox = document.getElementById('registerAsPrestataire');
+            const fields = document.getElementById('prestataireFields');
+            const photoField = document.getElementById('registerPhoto');
+            const idCardField = document.getElementById('registerIdCard');
+            const categoryField = document.getElementById('registerCategory');
+            const locationField = document.getElementById('registerLocation');
+            const priceField = document.getElementById('registerPrice');
+
+            if (checkbox.checked) {
+                fields.style.display = 'block';
+                photoField.required = true;
+                idCardField.required = true;
+                categoryField.required = true;
+                locationField.required = true;
+                priceField.required = true;
+            } else {
+                fields.style.display = 'none';
+                photoField.required = false;
+                idCardField.required = false;
+                categoryField.required = false;
+                locationField.required = false;
+                priceField.required = false;
+
+                // Réinitialiser les champs
+                photoField.value = '';
+                idCardField.value = '';
+                document.getElementById('photoPreviewImg').style.display = 'none';
+                document.getElementById('idCardPreviewImg').style.display = 'none';
+            }
+        }
+
+        // Aperçu de la photo de profil
+        function previewPhoto(input) {
+            const preview = document.getElementById('photoPreviewImg');
+            const file = input.files[0];
+
+            if (file) {
+                // Vérifier la taille du fichier (5MB max)
+                if (file.size > 5 * 1024 * 1024) {
+                    alert('La photo ne doit pas dépasser 5MB.');
+                    input.value = '';
+                    preview.style.display = 'none';
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            } else {
+                preview.style.display = 'none';
+            }
+        }
+
+        // Aperçu de la carte d'identité
+        function previewIdCard(input) {
+            const preview = document.getElementById('idCardPreviewImg');
+            const file = input.files[0];
+
+            if (file) {
+                // Vérifier la taille du fichier (10MB max)
+                if (file.size > 10 * 1024 * 1024) {
+                    alert('La carte d\'identité ne doit pas dépasser 10MB.');
+                    input.value = '';
+                    preview.style.display = 'none';
+                    return;
+                }
+
+                // Si c'est un PDF, afficher une icône générique
+                if (file.type === 'application/pdf') {
+                    preview.src = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjE1MCIgdmlld0JveD0iMCAwIDIwMCAxNTAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMTUwIiBmaWxsPSIjZjNmNGY2Ii8+Cjx0ZXh0IHg9IjEwMCIgeT0iNzUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNiIgZmlsbD0iIzk5OSI+UERGPC90ZXh0Pgo8L3N2Zz4=';
+                    preview.style.display = 'block';
+                } else {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        preview.src = e.target.result;
+                        preview.style.display = 'block';
+                    };
+                    reader.readAsDataURL(file);
+                }
+            } else {
+                preview.style.display = 'none';
+            }
+        }
+
+        // Basculer l'affichage des champs prestataires
+        function togglePrestataireFields() {
+            const checkbox = document.getElementById('registerAsPrestataire');
+            const fields = document.getElementById('prestataireFields');
+            const photoField = document.getElementById('registerPhoto');
+            const idCardField = document.getElementById('registerIdCard');
+            const categoryField = document.getElementById('registerCategory');
+            const locationField = document.getElementById('registerLocation');
+            const priceField = document.getElementById('registerPrice');
+
+            if (checkbox.checked) {
+                fields.style.display = 'block';
+                photoField.required = true;
+                idCardField.required = true;
+                categoryField.required = true;
+                locationField.required = true;
+                priceField.required = true;
+            } else {
+                fields.style.display = 'none';
+                photoField.required = false;
+                idCardField.required = false;
+                categoryField.required = false;
+                locationField.required = false;
+                priceField.required = false;
+
+                // Réinitialiser les champs
+                photoField.value = '';
+                idCardField.value = '';
+                document.getElementById('photoPreviewImg').style.display = 'none';
+                document.getElementById('idCardPreviewImg').style.display = 'none';
+            }
+        }
+
+        // Inscription utilisateur
+        function sinscrire(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('registerName').value.trim();
+            const email = document.getElementById('registerEmail').value.trim();
+            const phone = document.getElementById('registerPhone').value.trim();
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('registerConfirmPassword').value;
+            const isPrestataire = document.getElementById('registerAsPrestataire').checked;
+
+            // Validation
+            if (password !== confirmPassword) {
+                alert('Les mots de passe ne correspondent pas.');
+                return;
+            }
+
+            if (password.length < 6) {
+                alert('Le mot de passe doit contenir au moins 6 caractères.');
+                return;
+            }
+
+            // Vérifier si email déjà utilisé
+            const utilisateurs = JSON.parse(localStorage.getItem('igtech_utilisateurs')) || [];
+            if (utilisateurs.find(u => u.email === email)) {
+                alert('Cet email est déjà utilisé.');
+                return;
+            }
+
+            // Créer l'utilisateur de base
+            const nouvelUtilisateur = {
+                id: Date.now(),
+                name: name,
+                email: email,
+                phone: phone,
+                password: btoa(password),
+                dateInscription: new Date().toISOString(),
+                demandes: [],
+                isPrestataire: isPrestataire
+            };
+
+            // Si c'est un prestataire, ajouter les informations supplémentaires
+            if (isPrestataire) {
+                const photoFile = document.getElementById('registerPhoto').files[0];
+                const idCardFile = document.getElementById('registerIdCard').files[0];
+                const category = document.getElementById('registerCategory').value;
+                const location = document.getElementById('registerLocation').value.trim();
+                const price = parseFloat(document.getElementById('registerPrice').value);
+                const experience = document.getElementById('registerExperience').value;
+                const description = document.getElementById('registerDescription').value.trim();
+
+                // Convertir les fichiers en base64 pour le stockage
+                const convertFileToBase64 = (file) => {
+                    return new Promise((resolve, reject) => {
+                        const reader = new FileReader();
+                        reader.onload = () => resolve(reader.result);
+                        reader.onerror = reject;
+                        reader.readAsDataURL(file);
+                    });
+                };
+
+                // Traiter les fichiers
+                Promise.all([
+                    photoFile ? convertFileToBase64(photoFile) : Promise.resolve(null),
+                    idCardFile ? convertFileToBase64(idCardFile) : Promise.resolve(null)
+                ]).then(([photoData, idCardData]) => {
+                    // Créer l'objet prestataire
+                    const nouveauPrestataire = {
+                        id: nouvelUtilisateur.id,
+                        name: name,
+                        category: category,
+                        location: location,
+                        phone: phone,
+                        email: email,
+                        price: price,
+                        description: description,
+                        experience: experience,
+                        photo: photoData || '../images/default-avatar.png',
+                        idCard: idCardData,
+                        rating: 0,
+                        dateInscription: new Date().toISOString(),
+                        status: 'en-attente' // En attente de validation par l'admin
+                    };
+
+                    // Sauvegarder l'utilisateur
+                    utilisateurs.push(nouvelUtilisateur);
+                    localStorage.setItem('igtech_utilisateurs', JSON.stringify(utilisateurs));
+
+                    // Sauvegarder le prestataire en attente
+                    const prestatairesEnAttente = JSON.parse(localStorage.getItem('igtech_prestataires')) || [];
+                    prestatairesEnAttente.push(nouveauPrestataire);
+                    localStorage.setItem('igtech_prestataires', JSON.stringify(prestatairesEnAttente));
+
+                    // Connecter automatiquement
+                    localStorage.setItem('igtech_user_logged', JSON.stringify(nouvelUtilisateur));
+
+                    alert('Compte prestataire créé avec succès ! Votre inscription est en attente de validation par notre équipe. Vous serez notifié par email.');
+                    afficherDashboardUtilisateur();
+                }).catch(error => {
+                    console.error('Erreur lors du traitement des fichiers:', error);
+                    alert('Erreur lors du traitement des fichiers. Veuillez réessayer.');
+                });
+            } else {
+                // Sauvegarder l'utilisateur simple
+                utilisateurs.push(nouvelUtilisateur);
+                localStorage.setItem('igtech_utilisateurs', JSON.stringify(utilisateurs));
+
+                // Connecter automatiquement
+                localStorage.setItem('igtech_user_logged', JSON.stringify(nouvelUtilisateur));
+
+                alert('Compte créé avec succès ! Bienvenue sur IG.Tech.');
+                afficherDashboardUtilisateur();
+            }
+        }
+
+        // Connexion utilisateur
+        function seConnecter(event) {
+            event.preventDefault();
+
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+
+            const utilisateurs = JSON.parse(localStorage.getItem('igtech_utilisateurs')) || [];
+            const utilisateur = utilisateurs.find(u => u.email === email && u.password === btoa(password));
+
+            if (utilisateur) {
+                localStorage.setItem('igtech_user_logged', JSON.stringify(utilisateur));
+                afficherDashboardUtilisateur();
+            } else {
+                alert('Email ou mot de passe incorrect.');
+            }
+        }
+
+        // Déconnexion
+        function seDeconnecter() {
+            localStorage.removeItem('igtech_user_logged');
+            location.reload();
+        }
+
+        // Vérifier si utilisateur connecté
+        function verifierUtilisateurConnecte() {
+            const utilisateur = JSON.parse(localStorage.getItem('igtech_user_logged'));
+            if (utilisateur) {
+                afficherDashboardUtilisateur();
+            }
+        }
+
+        // Afficher le dashboard utilisateur
+        function afficherDashboardUtilisateur() {
+            const utilisateur = JSON.parse(localStorage.getItem('igtech_user_logged'));
+            if (!utilisateur) return;
+
+            // Masquer section auth, afficher dashboard
+            document.getElementById('authSection').style.display = 'none';
+            document.getElementById('userDashboard').style.display = 'block';
+
+            // Remplir informations utilisateur
+            document.getElementById('userWelcome').textContent = `Bienvenue ${utilisateur.name} !`;
+            document.getElementById('userName').textContent = utilisateur.name;
+            document.getElementById('userEmail').textContent = utilisateur.email;
+            document.getElementById('userPhone').textContent = utilisateur.phone;
+            document.getElementById('userDateInscription').textContent = new Date(utilisateur.dateInscription).toLocaleDateString('fr-FR');
+
+            // Calculer statistiques
+            const demandes = JSON.parse(localStorage.getItem('igtech_demandes')) || [];
+            const userDemandes = demandes.filter(d => d.clientNom === utilisateur.name);
+
+            document.getElementById('userDemandesCount').textContent = userDemandes.length;
+            document.getElementById('userDemandesPending').textContent = userDemandes.filter(d => d.status === 'en_attente').length;
+            document.getElementById('userDemandesCompleted').textContent = userDemandes.filter(d => d.status === 'accepte').length;
+
+            // Afficher demandes utilisateur
+            afficherDemandesUtilisateur(userDemandes);
+        }
+
+        // Afficher les demandes de l'utilisateur
+        function afficherDemandesUtilisateur(demandes) {
+            const container = document.getElementById('userDemandesList');
+
+            if (demandes.length === 0) {
+                container.innerHTML = '<p style="text-align: center; padding: 2rem; color: #666;">Aucune demande pour le moment.</p>';
+                return;
+            }
+
+            container.innerHTML = demandes.map(d => `
+                <div class="demande-item">
+                    <strong>Prestataire:</strong> ${d.prestataireNom}<br>
+                    <strong>Message:</strong> ${d.message}<br>
+                    <strong>Date:</strong> ${new Date(d.date).toLocaleString('fr-FR')}<br>
+                    <span class="status-badge status-${d.status}">${d.status === 'en_attente' ? '⏳ En attente' : d.status === 'accepte' ? '✅ Accepté' : '❌ Refusé'}</span>
+                </div>
+            `).join('');
+        }
+
+        // Modifier profil (fonction basique pour l'instant)
+        function modifierProfil() {
+            alert('Fonctionnalité de modification de profil à venir !');
+        }
+    </script>

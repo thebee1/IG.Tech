@@ -1,0 +1,81 @@
+ <!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IG.Tech - Profil professionnel</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo"><h1>IG.Tech</h1></div>
+            <ul class="nav-links">
+                <li><a href="../index.html">🏠 Accueil</a></li>
+                <li><a href="prestataires.html">🔧 Trouver un pro</a></li>
+                <li><a href="dashboard.html">📊 Espace personnel</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container" style="margin: 2rem auto;">
+        <div class="profil-container">
+            <div class="profil-info">
+                <div class="profil-image">
+                    <img id="profilImage" src="" alt="">
+                    <h2 id="profilName"></h2>
+                    <p id="profilCategory"></p>
+                    <p id="profilRating"></p>
+                    <p id="profilPrice"></p>
+                </div>
+                <div style="margin-top: 1rem;">
+                    <p><i class="fas fa-map-marker-alt"></i> <span id="profilLocation"></span></p>
+                    <p id="profilPhone"></p>
+                    <p id="profilEmail"></p>
+                    <p><strong>📝 Description:</strong><br><span id="profilDesc"></span></p>
+                    <p><strong>⭐ Expérience:</strong> <span id="profilExp"></span></p>
+                    <p id="profilVerified"></p>
+                </div>
+            </div>
+            
+            <div class="contact-form">
+                <h3>📩 Contacter ce professionnel</h3>
+                <input type="hidden" id="prestataireId">
+                <input type="text" id="clientName" placeholder="Votre nom complet" required>
+                <textarea id="clientMessage" rows="5" placeholder="Décrivez votre besoin... (ex: fuite d'eau, création site web, panne électrique...)" required></textarea>
+                <button type="button" class="btn-send" onclick="envoyerMessageDepuisProfil()">📨 Envoyer la demande</button>
+                <p style="margin-top: 1rem; font-size: 0.8rem; color: #666;">
+                    <i class="fas fa-lock"></i> Votre message est envoyé en toute sécurité
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <h4>IG.Tech</h4>
+                    <p>Mise en relation de confiance depuis 2026</p>
+                </div>
+                <div>
+                    <h4>Liens utiles</h4>
+                    <p><a href="contact.html">Contact</a></p>
+                    <p><a href="conditions.html">Conditions générales</a></p>
+                </div>
+                <div>
+                    <h4>Suivez-nous</h4>
+                    <i class="fab fa-facebook"></i> 
+                    <i class="fab fa-whatsapp"></i> 
+                    <i class="fab fa-twitter"></i>
+                </div>
+            </div>
+            <p style="margin-top: 2rem;">&copy; 2026 IG.Tech - Tous droits réservés</p>
+        </div>
+    </footer>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+</html>
